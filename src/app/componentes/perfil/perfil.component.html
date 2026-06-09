@@ -1,0 +1,43 @@
+<div class="perfil-container">
+  <!-- Navbar Compartido -->
+  <app-navbar></app-navbar>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="perfil-card">
+      <h1>Mi Perfil</h1>
+
+      <div class="profile-info">
+        <div class="info-section">
+          <h2>Información Personal</h2>
+          <div class="info-group">
+            <label>Nombre Completo</label>
+            <p>{{ currentUser()?.nombre }}</p>
+          </div>
+          <div class="info-group">
+            <label>Correo Electrónico</label>
+            <p>{{ currentUser()?.email }}</p>
+          </div>
+          <div class="info-group">
+            <label>ID de Usuario</label>
+            <p>{{ currentUser()?.id }}</p>
+          </div>
+        </div>
+
+        <div class="actions-section">
+          <h2>Acciones</h2>
+          <button class="btn-secondary" (click)="toggleEdit()">
+            {{ editMode() ? '✕ Cancelar' : '✏️ Editar Perfil' }}
+          </button>
+          <button class="btn-secondary">
+            🔒 Cambiar Contraseña
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="successMessage()" class="success-message">
+        {{ successMessage() }}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,156 @@
+.login-container {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.login-box {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 28rem;
+  padding: 2.5rem;
+  border: 1px solid rgb(240, 241, 245);
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: rgb(20, 25, 35);
+  margin-bottom: 2rem;
+  letter-spacing: -0.5px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(80, 90, 110);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.3px;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(230, 233, 240);
+  border-radius: 0.5rem;
+  font-size: 0.975rem;
+  transition: all 0.2s ease;
+  background-color: rgb(248, 249, 252);
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: rgb(150, 150, 150);
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(150, 150, 150, 0.05);
+}
+
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+  color: rgb(160, 170, 190);
+}
+
+.error-message {
+  background-color: rgb(255, 240, 240);
+  border: 1px solid rgb(255, 200, 200);
+  color: rgb(180, 50, 50);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.submit-button {
+  width: 100%;
+  background-color: rgb(59, 130, 246);
+  color: white;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+.submit-button:hover {
+  background-color: rgb(37, 99, 235);
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.submit-button:active {
+  transform: scale(0.99);
+}
+
+.register-link {
+  text-align: center;
+  color: rgb(120, 130, 150);
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.register-link a {
+  color: rgb(50, 50, 50);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.register-link a:hover {
+  color: rgb(20, 20, 20);
+  border-bottom-color: rgb(150, 150, 150);
+}
+
+input[type="email"]:disabled,
+input[type="password"]:disabled {
+  background-color: rgb(240, 241, 245);
+  color: rgb(150, 160, 180);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.submit-button:disabled {
+  background-color: rgb(150, 160, 180);
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+.submit-button:disabled:hover {
+  background-color: rgb(150, 160, 180);
+  box-shadow: none;
+}
+
+.register-link a.disabled {
+  color: rgb(150, 160, 180);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.register-link a.disabled:hover {
+  color: rgb(150, 160, 180);
+  border-bottom-color: transparent;
+}
+
