@@ -1,4 +1,5 @@
 export interface AuthResponse {
-  success: boolean;
-  message: string;
+    message:  string;
+    username: string;
+    token:    string;
 }

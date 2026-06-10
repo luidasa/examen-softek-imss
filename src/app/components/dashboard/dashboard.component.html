@@ -9,7 +9,7 @@
       <div class="card card-welcome">
         <h2>¡Bienvenido!</h2>
         <p>
-          Hola <span class="user-name">{{ currentUser()?.nombre }}</span>,
+          Hola <span class="user-name">{{ currentUser()?.fullname }}</span>,
         </p>
         <p class="welcome-text">
           Has iniciado sesión correctamente en tu cuenta.
@@ -22,7 +22,7 @@
         <div class="info-container">
           <div class="info-item">
             <p class="info-label">NOMBRE</p>
-            <p class="info-value">{{ currentUser()?.nombre }}</p>
+            <p class="info-value">{{ currentUser()?.fullname }}</p>
           </div>
           <div class="info-item">
             <p class="info-label">CORREO ELECTRÓNICO</p>

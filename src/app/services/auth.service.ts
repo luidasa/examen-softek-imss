@@ -26,10 +26,10 @@ export class AuthService {
   }
 
   register(credentials: RegisterCredentials): Observable<AuthResponse> {
-    const { email, password, confirmPassword, nombre } = credentials;
+    const { username, password, confirmPassword, fullname, email, role } = credentials;
 
     // Validaciones locales
-    if (!email || !password || !confirmPassword || !nombre) {
+    if (!email || !password || !confirmPassword || !username || !fullname || !role) {
       return new Observable(observer => {
         observer.error({ success: false, message: 'Todos los campos son requeridos' });
       });
@@ -48,9 +48,11 @@ export class AuthService {
     }
 
     const payload = {
-      email,
+      username,
       password,
-      nombre
+      fullname,
+      email,
+      role
     };
 
     return this.http.post<AuthResponse>(`${this.apiUrl}/signin`, payload).pipe(
@@ -59,8 +61,11 @@ export class AuthService {
           const user: User = {
             id: response.userId || response.id,
             email: response.email,
-            nombre: response.nombre
+            fullname: response.fullname,
+            username: response.username,
+            role: response.role
           };
+          
           this.currentUser.set(user);
           this.isAuthenticated.set(true);
           localStorage.setItem('currentUser', JSON.stringify(user));
@@ -76,26 +81,28 @@ export class AuthService {
   }
 
   login(credentials: AuthCredentials): Observable<AuthResponse> {
-    const { email, password } = credentials;
+    const { username, password } = credentials;
 
-    if (!email || !password) {
+    if (!username || !password) {
       return new Observable(observer => {
-        observer.error({ success: false, message: 'Email y contraseña son requeridos' });
+        observer.error({ success: false, message: 'Username y contraseña son requeridos' });
       });
     }
 
     const payload = {
-      email,
+      username,
       password
     };
 
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, payload).pipe(
       tap((response: any) => {
-        if (response.success) {
+        if (response.token) {
           const user: User = {
             id: response.userId || response.id,
             email: response.email,
-            nombre: response.nombre
+            fullname: response.fullname,
+            username: response.username,
+            role: response.role
           };
           this.currentUser.set(user);
           this.isAuthenticated.set(true);

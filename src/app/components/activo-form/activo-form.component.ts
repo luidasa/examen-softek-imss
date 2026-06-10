@@ -1,17 +1,17 @@
 import { Component, signal, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ActivosService } from '../../services/activos.service';
-import { Activo } from '../../models';
+import { Activo, Categoria } from '../../models';
 import { NavbarComponent } from '../navbar/navbar.component';
 
 @Component({
   selector: 'app-activo-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, NavbarComponent],
+  imports: [FormsModule, NavbarComponent],
   templateUrl: './activo-form.component.html',
-  styleUrl: './activo-form.component.css'
+  styleUrl: './activo-form.component.css',
 })
 export class ActivoFormComponent implements OnInit {
   isEditing = signal<boolean>(false);
@@ -20,43 +20,39 @@ export class ActivoFormComponent implements OnInit {
   successMessage = signal<string>('');
   activoId = signal<string | null>(null);
 
-  categorias = [
-    'Computadoras',
-    'Periféricos',
-    'Mobiliario',
-    'Equipo Médico',
-    'Equipos de Red',
-    'Software',
-    'Otros'
-  ];
+  categorias: Categoria[] = [];
 
-  estados = [
-    'Activo',
-    'Inactivo',
-    'Dañado',
-    'Mantenimiento',
-    'Descartado'
-  ];
+  estados = ['DISPONIBLE', 'ASIGNADO', 'EN_MANTENIMIENTO', 'BAJA'];
 
   activo = signal<Activo>({
     idTecnico: '',
     folioInventario: '',
     numeroSerie: '',
     marcaModelo: '',
-    estado: 'Activo',
+    estado: 'DISPONIBLE',
     costoAdquisicion: 0,
     fechaIngreso: new Date().toISOString().split('T')[0],
-    categoria: ''
+    categoria: '',
   });
 
   constructor(
     private activosService: ActivosService,
     private router: Router,
-    private route: ActivatedRoute
-  ) {}
+    private route: ActivatedRoute,
+  ) {
+    this.activosService.findAllCategories().subscribe({
+      next: data => {
+        console.log(data);
+        this.categorias = data;},
+      error: err =>  {
+        console.log("Error al obtener las categorias ", err);
+        this.errorMessage.set('Error al cargar las categorias. Por favor, intente más tarde.');
+      }
+    });
+  }
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
+    this.route.params.subscribe((params) => {
       if (params['id']) {
         this.activoId.set(params['id']);
         this.isEditing.set(true);
@@ -71,14 +67,15 @@ export class ActivoFormComponent implements OnInit {
 
     this.activosService.getById(id).subscribe({
       next: (data) => {
-        this.activo.set(data);
+        console.log(data);
+        this.activo.set({ ...data, categoria: data.categoria?.prefijo });
         this.cargando.set(false);
       },
       error: (error) => {
         console.error('Error al cargar activo:', error);
         this.errorMessage.set('Error al cargar el activo. Por favor, intente más tarde.');
         this.cargando.set(false);
-      }
+      },
     });
   }
 
@@ -106,7 +103,7 @@ export class ActivoFormComponent implements OnInit {
           console.error('Error al actualizar activo:', error);
           this.errorMessage.set('Error al actualizar el activo. Por favor, intente más tarde.');
           this.cargando.set(false);
-        }
+        },
       });
     } else {
       // Crear nuevo activo
@@ -122,7 +119,7 @@ export class ActivoFormComponent implements OnInit {
           console.error('Error al crear activo:', error);
           this.errorMessage.set('Error al crear el activo. Por favor, intente más tarde.');
           this.cargando.set(false);
-        }
+        },
       });
     }
   }
@@ -130,12 +127,12 @@ export class ActivoFormComponent implements OnInit {
   validar(): boolean {
     const activo = this.activo();
 
-    if (!activo.idTecnico.trim()) {
+    if (this.isEditing() && !activo.idTecnico.trim()) {
       this.errorMessage.set('El ID Técnico es requerido');
       return false;
     }
 
-    if (!activo.folioInventario.trim()) {
+    if (this.isEditing() && !activo.folioInventario.trim()) {
       this.errorMessage.set('El Folio de Inventario es requerido');
       return false;
     }

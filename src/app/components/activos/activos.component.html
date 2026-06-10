@@ -1,0 +1,170 @@
+<div class="activos-container">
+  <!-- Navbar Compartido -->
+  <app-navbar></app-navbar>
+
+  <!-- Header with Create Button -->
+  <div class="activos-header">
+    <div class="header-content">
+      <h1>Gestión de Activos</h1>
+      <p class="subtitle">Administra el inventario de activos de la organización</p>
+    </div>
+    <button class="btn-create" (click)="crearActivo()" title="Crear nuevo activo">
+      ➕
+    </button>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <div class="filters-title">
+      <h2>Filtros</h2>
+      <button (click)="toggleFilters()" class="toggle-button">
+        {{ showFilters() ? '▼' : '▶' }}
+      </button>
+    </div>
+
+    @if (showFilters()) {
+      <div class="filters-form">
+        <div class="filter-group">
+          <label for="numeroSerie">Número de Serie</label>
+          <input
+            type="text"
+            id="numeroSerie"
+            [(ngModel)]="filtros.numeroSerie"
+            placeholder="Ej: SN123456"
+          />
+        </div>
+        <div class="filter-group">
+          <label for="marcaModelo">Marca / Modelo</label>
+          <input
+            type="text"
+            id="marcaModelo"
+            [(ngModel)]="filtros.marcaModelo"
+            placeholder="Ej: Dell Inspiron"
+          />
+        </div>
+        <div class="filter-group">
+          <label for="estado">Estado</label>
+          <select id="estado" [(ngModel)]="filtros.estado">
+            <option value="DISPONIBLE">Disponible</option>
+            <option value="ASIGNADO">Asignado</option>
+            <option value="EN_MANTENIMIENTO">Mantenimiento</option>
+            <option value="BAJA">Descartado</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="minimoCosto">Costo Mínimo ($)</label>
+          <input type="number" id="minimoCosto" [(ngModel)]="filtros.minimoCosto" placeholder="0" />
+        </div>
+        <div class="filter-group">
+          <label for="maximoCosto">Costo Máximo ($)</label>
+          <input
+            type="number"
+            id="maximoCosto"
+            [(ngModel)]="filtros.maximoCosto"
+            placeholder="999999"
+          />
+        </div>
+        <div class="filter-actions">
+          <button (click)="aplicarFiltros()" class="btn-primary">🔍 Aplicar Filtros</button>
+          <button (click)="limpiarFiltros()" class="btn-secondary">↻ Limpiar</button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Results Section -->
+  <div class="results-section">
+    <div class="results-info">
+      @if (activos().length > 0) {
+        <p class="results-count">
+          Se encontraron <strong>{{ activos().length }}</strong> activo(s)
+        </p>
+      }
+      @if (activos().length === 0 && !cargando()) {
+        <p class="no-results">No se encontraron activos con los filtros especificados</p>
+      }
+      @if (cargando()) {
+        <p class="loading">⏳ Cargando activos...</p>
+      }
+    </div>
+
+    <!-- Table View -->
+    @if (activos().length > 0 && !cargando()) {
+      <div class="table-container">
+        <table class="activos-table">
+          <thead>
+            <tr>
+              <th>ID Técnico</th>
+              <th>Folio</th>
+              <th>Número Serie</th>
+              <th>Marca/Modelo</th>
+              <th>Categoría</th>
+              <th>Estado</th>
+              <th>Costo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (activo of activos(); track activo) {
+              <tr [ngClass]="'estado-' + activo.estado.toLowerCase()">
+                <td>{{ activo.idTecnico }}</td>
+                <td>{{ activo.folioInventario }}</td>
+                <td>{{ activo.numeroSerie }}</td>
+                <td>{{ activo.marcaModelo }}</td>
+                <td>
+                  <span class="categoria-badge">{{ activo.categoria?.nombre }}</span>
+                </td>
+                <td>
+                  <span class="estado-badge" [ngClass]="'badge-' + activo.estado.toLowerCase()">
+                    {{ activo.estado }}
+                  </span>
+                </td>
+                <td class="costo">{{ activo.costoAdquisicion | currency }}</td>
+                <td class="acciones">
+                  <button
+                    class="btn-icon btn-edit"
+                    (click)="editarActivo(activo.id)"
+                    title="Editar"
+                  >
+                    ✏️
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        <div class="flex justify-between items-center w-full max-w-lg mx-auto py-4">
+          <!-- Botón Anterior -->
+          <button
+            class="flex items-center gap-2 px-5 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 active:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            id="prev-btn"
+            (click)="cambiarPagina(-1)"
+            [disabled]="isFirstPage()">
+            <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+            Anterior
+          </button>
+
+          <!-- Botón Siguiente -->
+          <button
+            class="flex items-center gap-2 px-5 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 active:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            (click)="cambiarPagina(1)"
+            id="next-btn"
+            [disabled]="isLastPage()">
+            Siguiente
+            <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Error Message -->
+    @if (errorMessage()) {
+      <div class="error-message">✕ {{ errorMessage() }}</div>
+    }
+  </div>
+</div>

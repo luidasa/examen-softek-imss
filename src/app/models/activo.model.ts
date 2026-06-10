@@ -1,3 +1,13 @@
+
+export interface Categoria {
+
+  id?: number;
+  nombre?: string;
+  prefijo?: string;
+}
+
+
+
 export interface Activo {
   id?: string;
   idTecnico: string;
@@ -7,5 +17,5 @@ export interface Activo {
   estado: string;
   costoAdquisicion: number;
   fechaIngreso: string;
-  categoria: string;
+  categoria: any;
 }

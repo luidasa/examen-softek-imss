@@ -1,0 +1,138 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+  <div class="form-card">
+    <div class="form-header">
+      <h1>{{ isEditing() ? 'Editar Activo' : 'Crear Nuevo Activo' }}</h1>
+      <p class="subtitle">
+        {{ isEditing() ? 'Modifica los datos del activo' : 'Ingresa los datos del nuevo activo' }}
+      </p>
+    </div>
+
+    <!-- Success Message -->
+    @if (successMessage()) {
+      <div class="success-message">✓ {{ successMessage() }}</div>
+    }
+
+    <!-- Error Message -->
+    @if (errorMessage()) {
+      <div class="error-message">✕ {{ errorMessage() }}</div>
+    }
+
+    <!-- Loading Spinner -->
+    @if (cargando()) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>{{ isEditing() ? 'Cargando datos...' : 'Guardando...' }}</p>
+      </div>
+    }
+
+    <!-- Form -->
+    @if (!cargando()) {
+      <form (ngSubmit)="onSubmit()" class="form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="idTecnico">ID Técnico</label>
+            <input
+              type="text"
+              id="idTecnico"
+              [(ngModel)]="activo().idTecnico"
+              name="idTecnico"
+              placeholder="Ingresa el ID técnico"
+              readonly
+            />
+          </div>
+          <div class="form-group">
+            <label for="folioInventario">Folio de Inventario</label>
+            <input
+              type="text"
+              id="folioInventario"
+              [(ngModel)]="activo().folioInventario"
+              name="folioInventario"
+              placeholder="Ingresa el folio de inventario"
+            />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="numeroSerie">Número de Serie *</label>
+            <input
+              type="text"
+              id="numeroSerie"
+              [(ngModel)]="activo().numeroSerie"
+              name="numeroSerie"
+              placeholder="Ingresa el número de serie"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="marcaModelo">Marca/Modelo *</label>
+            <input
+              type="text"
+              id="marcaModelo"
+              [(ngModel)]="activo().marcaModelo"
+              name="marcaModelo"
+              placeholder="Ingresa la marca y modelo"
+              required
+            />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="estado">Estado *</label>
+            <select id="estado" [(ngModel)]="activo().estado" name="estado" required>
+              <option value="">Selecciona un estado</option>
+              @for (estado of estados; track estado) {
+                <option [value]="estado">
+                  {{ estado }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="categoria">Categoría *</label>
+            <select id="categoria" [(ngModel)]="activo().categoria" name="categoria" required>
+              <option value="">Selecciona una categoría</option>
+              @for (categoria of categorias; track categoria) {
+                <option [value]="categoria.prefijo">
+                  {{ categoria.nombre }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="costoAdquisicion">Costo de Adquisición ($) *</label>
+            <input
+              type="number"
+              id="costoAdquisicion"
+              [(ngModel)]="activo().costoAdquisicion"
+              name="costoAdquisicion"
+              placeholder="Ingresa el costo"
+              min="0"
+              step="0.01"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="fechaIngreso">Fecha de Ingreso *</label>
+            <input
+              type="date"
+              id="fechaIngreso"
+              [(ngModel)]="activo().fechaIngreso"
+              name="fechaIngreso"
+              required
+            />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar</button>
+          <button type="submit" class="btn-primary">
+            {{ isEditing() ? '💾 Actualizar Activo' : '➕ Crear Activo' }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</div>

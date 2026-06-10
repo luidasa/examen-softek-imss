@@ -1,7 +1,7 @@
 <div class="signin-container">
   <div class="signin-box">
     <h1>Registro</h1>
-    
+
     <form (ngSubmit)="onRegister()" class="signin-form">
       <!-- Full Name Input -->
       <div class="form-group">
@@ -60,14 +60,14 @@
       </div>
 
       <!-- Error Message -->
-      <div *ngIf="errorMessage()" class="error-message">
-        ✕ {{ errorMessage() }}
-      </div>
+      @if (errorMessage()) {
+        <div class="error-message">✕ {{ errorMessage() }}</div>
+      }
 
       <!-- Success Message -->
-      <div *ngIf="successMessage()" class="success-message">
-        ✓ {{ successMessage() }}
-      </div>
+      @if (successMessage()) {
+        <div class="success-message">✓ {{ successMessage() }}</div>
+      }
 
       <!-- Submit Button -->
       <button type="submit" class="submit-button" [disabled]="cargando()">

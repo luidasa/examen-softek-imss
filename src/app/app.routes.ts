@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './componentes/login/login.component';
-import { SigninComponent } from './componentes/signin/signin.component';
-import { DashboardComponent } from './componentes/dashboard/dashboard.component';
-import { ActivosComponent } from './componentes/activos/activos.component';
-import { ActivoFormComponent } from './componentes/activo-form/activo-form.component';
-import { PerfilComponent } from './componentes/perfil/perfil.component';
+import { LoginComponent } from './components/login/login.component';
+import { SigninComponent } from './components/signin/signin.component';
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { ActivosComponent } from './components/activos/activos.component';
+import { ActivoFormComponent } from './components/activo-form/activo-form.component';
+import { PerfilComponent } from './components/perfil/perfil.component';
 import { IsAuthenticatedGuard } from './guards/is-authenticated.guard';
 import { UnAuthenticatedGuard } from './guards/un-authenticated.guard';
 

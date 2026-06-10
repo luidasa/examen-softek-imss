@@ -12,26 +12,30 @@ import { NavbarComponent } from '../navbar/navbar.component';
   standalone: true,
   imports: [CommonModule, FormsModule, NavbarComponent],
   templateUrl: './activos.component.html',
-  styleUrl: './activos.component.css'
+  styleUrl: './activos.component.css',
 })
 export class ActivosComponent implements OnInit {
   activos = signal<Activo[]>([]);
   cargando = signal<boolean>(false);
   errorMessage = signal<string>('');
-  showFilters = signal<boolean>(true);
+  showFilters = signal<boolean>(false);
+  pageIndex = signal<number>(1);
+  pageSize = signal<number>(5);
+  isFirstPage = signal<boolean>(true);
+  isLastPage = signal<boolean>(true);
 
   filtros: FiltroActivos = {
     numeroSerie: '',
     marcaModelo: '',
-    estado: '',
+    estado: undefined,
     minimoCosto: undefined,
-    maximoCosto: undefined
+    maximoCosto: undefined,
   };
 
   constructor(
     private authService: AuthService,
     private activosService: ActivosService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -42,18 +46,20 @@ export class ActivosComponent implements OnInit {
     this.cargando.set(true);
     this.errorMessage.set('');
 
-    this.activosService.findByFilter(this.filtros).subscribe({
+    this.activosService.findByFilter(this.filtros, this.pageIndex(), this.pageSize()).subscribe({
       next: (activos) => {
-        this.activos.set(activos);
+        this.isFirstPage.set(activos.first);
+        this.isLastPage.set(activos.last);
+        this.activos.set(activos.content);
         this.cargando.set(false);
       },
       error: (error) => {
         console.error('Error al cargar activos:', error);
         this.errorMessage.set(
-          'Error al cargar los activos. Verifica que el servidor esté disponible.'
+          'Error al cargar los activos. Verifica que el servidor esté disponible.',
         );
         this.cargando.set(false);
-      }
+      },
     });
   }
 
@@ -87,13 +93,13 @@ export class ActivosComponent implements OnInit {
       marcaModelo: '',
       estado: '',
       minimoCosto: undefined,
-      maximoCosto: undefined
+      maximoCosto: undefined,
     };
     this.cargarActivos();
   }
 
   toggleFilters(): void {
-    this.showFilters.update(value => !value);
+    this.showFilters.update((value) => !value);
   }
 
   crearActivo(): void {
@@ -104,5 +110,19 @@ export class ActivosComponent implements OnInit {
     if (id) {
       this.router.navigate(['/activos/editar', id]);
     }
+  }
+
+  protected cambiarPagina(number: number) {
+
+    if (this.activos().length && number < 0 && !this.isFirstPage()) {
+      this.pageIndex.set(this.pageIndex() - 1) ;
+    }
+
+    if (this.activos().length && number > 0 && !this.isLastPage()) {
+      this.pageIndex.set(this.pageIndex() + 1);
+    }
+
+    this.cargarActivos();
+
   }
 }

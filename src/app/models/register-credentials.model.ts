@@ -1,6 +1,8 @@
 import { AuthCredentials } from './auth-credentials.model';
 
 export interface RegisterCredentials extends AuthCredentials {
-  nombre: string;
+  fullname: string;
+  email: string;
+  role: string;
   confirmPassword: string;
 }
